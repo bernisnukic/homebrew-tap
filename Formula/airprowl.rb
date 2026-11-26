@@ -1,18 +1,12 @@
 class Airprowl < Formula
   desc "Real-time Bluetooth, WiFi and Sub-GHz wireless scanner TUI"
   homepage "https://github.com/bernisnukic/airprowl"
-  url "https://github.com/bernisnukic/airprowl/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "4df3d5e49d137040d4ff413e03105f89bdebc302480cd48ff2d3b42f4b715806"
+  url "https://github.com/bernisnukic/airprowl/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "d545d7de468b05b9bd273df653db1bae2f29c69eb161b4dbe593cb6126a33912"
   license "MIT"
   head "https://github.com/bernisnukic/airprowl.git", branch: "main"
 
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "pkgconf" => :build
-    depends_on "dbus"
-    depends_on "libusb"
-  end
 
   def install
     system "cargo", "install", *std_cargo_args
